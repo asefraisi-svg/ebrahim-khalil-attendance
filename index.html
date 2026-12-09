@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#155e75"><title>حضور و غیاب | مدرسه ابراهیم خلیل‌الله</title>
+<style>
+*{box-sizing:border-box}body{font-family:Tahoma,Arial,sans-serif;background:#f1f5f9;color:#0f172a;margin:0;padding:16px}
+main{max-width:760px;margin:auto}.brand{background:#155e75;color:white;padding:22px;border-radius:18px;margin-bottom:16px}
+.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 14px #0f172a0b}
+h1{font-size:22px;margin:0 0 8px}h2{font-size:18px;margin:0 0 14px}
+label{display:block;margin:12px 0 6px;font-size:14px}
+input,select,button,textarea{width:100%;font:16px Tahoma,Arial;padding:13px;border:1px solid #cbd5e1;border-radius:10px;background:white;min-height:48px}
+button{background:#0e7490;color:white;border:0;font-weight:bold;margin-top:12px;cursor:pointer}
+button.secondary{background:#334155}button.danger{background:#b91c1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.msg{padding:10px;border-radius:10px;background:#ecfeff;margin-top:12px;white-space:pre-wrap}
+small{color:#64748b}.hidden{display:none}.row{display:flex;gap:8px;align-items:center}.row button{width:auto;flex:1}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{border-bottom:1px solid #e2e8f0;padding:9px;text-align:right;font-size:14px}
+@media print{.noprint,.brand{display:none!important}body{background:white}.card{box-shadow:none;border:0}}
+</style></head>
+<body><main>
+<header class="brand"><h1>مدرسه ابراهیم خلیل‌الله</h1><div>سامانه حضور و غیاب دانش‌آموزان</div></header>
+<section class="card">
+<h2>ثبت حضور دانش‌آموز</h2>
+<label for="student">نام و نام خانوادگی</label><input id="student" type="text" inputmode="text" autocomplete="name" placeholder="نام و نام خانوادگی" />
+<label for="classCode">کلاس</label><select id="classCode"><option value="">انتخاب کلاس</option><option>101</option><option>102</option><option>201</option><option>202</option><option>301</option><option>302</option></select>
+<button id="submitAttendance">ثبت حضور</button><div id="studentMsg" class="msg" aria-live="polite">برای ثبت حضور، نام و کلاس را وارد کنید.</div>
+</section>
+<section class="card noprint">
+<h2>پنل معلم</h2>
+<label for="password">رمز پنل معلم</label><input id="password" type="password" autocomplete="current-password" placeholder="رمز معلم">
+<button id="login">ورود به پنل</button><div id="teacherPanel" class="hidden">
+<div class="grid">
+<div><label>کلاس</label><select id="adminClass"><option>101</option><option>102</option><option>201</option><option>202</option><option>301</option><option>302</option></select></div>
+<div><label>تاریخ (میلادی)</label><input id="day" type="date"></div>
+<div><label>شروع ثبت حضور</label><input id="start" type="time" value="07:00"></div>
+<div><label>پایان ثبت حضور</label><input id="end" type="time" value="08:00"></div>
+</div>
+<button id="saveWindow">ذخیره بازه حضور</button>
+<label>فهرست اسامی کلاس (هر نام در یک خط)</label><textarea id="roster" rows="5" placeholder="نام و نام خانوادگی هر دانش‌آموز در یک خط"></textarea>
+<button id="saveRoster" class="secondary">ذخیره فهرست کلاس</button>
+<div class="row"><button id="report">گزارش روزانه</button><button id="monthly" class="secondary">گزارش ماهانه</button></div>
+<button id="print" class="secondary">چاپ / ذخیره PDF</button><div id="reportArea"></div>
+</div><div id="teacherMsg" class="msg">برای مدیریت کلاس و گزارش‌ها وارد شوید.</div>
+</section><small>ثبت دستی نام، هویت دانش‌آموز را به‌تنهایی تأیید نمی‌کند.</small>
+</main><script src="/app.js"></script></body></html>
